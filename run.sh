@@ -12,6 +12,8 @@ SERVE_TARGET=out/warehouse.duckdb
 build_pipeline() {
   # Keep dbt's own files under out/ too.
   export DBT_TARGET_PATH="$PWD/out/dbt/target" DBT_LOG_PATH="$PWD/out/dbt/logs"
+  # No usage events from readers' runs, and no .user.yml id written in the repo.
+  export DBT_SEND_ANONYMOUS_USAGE_STATS=false
   local dbt=(uv run --quiet dbt --quiet)
   local dirs=(--project-dir pipeline --profiles-dir pipeline)
   "${dbt[@]}" seed "${dirs[@]}"
