@@ -1,0 +1,9 @@
+# Used through --profiles-dir pipeline: nothing is read from ~/.dbt.
+qod_recipe:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: out/warehouse.duckdb
+      schema: main
+      threads: 1
