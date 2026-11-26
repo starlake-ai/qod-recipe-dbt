@@ -13,6 +13,6 @@ seeds:
 
 models:
   qod_recipe:
-    # Tables, not views: a DuckDB view stores the catalog name it was created
-    # under, and QoD attaches the file under another name.
+    # Tables, so readers query precomputed results. Views work too: QoD serves
+    # whatever the file holds.
     +materialized: table

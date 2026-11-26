@@ -44,7 +44,7 @@ followed by connection strings for your own tools.
 3. `query.py` connected over Arrow Flight SQL, as any client would, ran the top 5 query and checked the result against `expected/`.
 4. The gateway is still running, so you can connect to it.
 
-The tables did not move or change format: QoD serves the DuckDB file dbt wrote, where it is. The models are materialized as tables rather than views on purpose: a DuckDB view remembers the database name it was created under, and QoD attaches the file under its own name.
+The tables did not move or change format: QoD serves the DuckDB file dbt wrote, where it is. The models are tables so readers query precomputed results; views work as well.
 
 ## Connect your own tool
 
